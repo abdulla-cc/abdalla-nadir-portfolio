@@ -26,7 +26,7 @@ export default function App() {
       <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
       <a
         href="#main-content"
-        className="sr-only fixed top-3 left-3 z-[10000] rounded-lg bg-gold px-4 py-3 font-bold text-on-gold focus:not-sr-only"
+        className="sr-only fixed top-3 left-3 z-[10000] rounded-lg bg-accent px-4 py-3 font-bold text-on-accent focus:not-sr-only"
       >
         Skip to content
       </a>

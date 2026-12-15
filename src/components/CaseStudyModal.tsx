@@ -26,7 +26,7 @@ function Section({ icon: Icon, label, fullWidth, learned, children }: SectionPro
           : 'border-line-soft bg-surface-2'
       }`}
     >
-      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-gold">
+      <h3 className="mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
         <Icon size={14} aria-hidden="true" /> {label}
       </h3>
       {children}
@@ -135,7 +135,7 @@ function CaseStudyDialog({ cs, onClose }: {
           >
             <div className="flex items-start justify-between gap-4 border-b border-line-soft bg-gradient-to-br from-surface to-card px-7 pt-7 pb-5">
               <div>
-                <span className="mb-2 inline-block rounded-full border border-line px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
+                <span className="mb-2 inline-block rounded-full border border-line px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
                   {cs.tag}
                 </span>
                 <h2 ref={headingRef} id={titleId} tabIndex={-1} className="font-display text-[22px] font-extrabold leading-[1.2] text-text">{cs.title}</h2>
@@ -143,7 +143,7 @@ function CaseStudyDialog({ cs, onClose }: {
               <button
                 onClick={onClose}
                 aria-label="Close case study"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-soft bg-surface-2 text-text transition-all hover:rotate-90 hover:bg-gold hover:text-on-gold"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-soft bg-surface-2 text-text transition-all hover:rotate-90 hover:bg-accent hover:text-on-accent"
               >
                 <X size={18} />
               </button>
@@ -158,7 +158,7 @@ function CaseStudyDialog({ cs, onClose }: {
                   {cs.tools.map(t => (
                     <span
                       key={t}
-                      className="rounded-full border border-line bg-card px-2.5 py-1 text-xs font-semibold text-gold"
+                      className="rounded-full border border-line bg-card px-2.5 py-1 text-xs font-semibold text-accent"
                     >
                       {t}
                     </span>

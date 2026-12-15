@@ -90,8 +90,8 @@ export function Navbar() {
   }
 
   const linkClass = (id: string) =>
-    `text-sm font-medium transition-colors hover:text-gold ${
-      activeSection === id ? 'text-gold' : 'text-dim'
+    `text-sm font-medium transition-colors hover:text-accent ${
+      activeSection === id ? 'text-accent' : 'text-dim'
     }`
 
   return (
@@ -105,7 +105,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-6 py-3.5 sm:gap-6 md:px-8 lg:px-12 lg:py-[18px]">
         <a href="#home" onClick={event => onNavigate(event, 'home')} className="flex min-w-0 items-center gap-3">
-          <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-gold font-display text-base font-extrabold text-on-gold transition-colors">
+          <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-accent font-display text-base font-extrabold text-on-accent transition-colors">
             AN
           </span>
           <span className="truncate font-display text-[17px] font-bold text-text">Abdalla Nadir</span>
@@ -131,7 +131,7 @@ export function Navbar() {
             onClick={toggle}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-line text-text transition-all hover:rotate-[15deg] hover:border-gold hover:text-gold"
+            className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-line text-text transition-all hover:rotate-[15deg] hover:border-accent hover:text-accent"
           >
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
@@ -139,7 +139,7 @@ export function Navbar() {
             href="#contact"
             onClick={event => onNavigate(event, 'contact')}
             aria-current={activeSection === 'contact' ? 'location' : undefined}
-            className="hidden items-center gap-2 rounded-xl bg-gold px-[22px] py-[13px] text-sm font-bold whitespace-nowrap text-on-gold transition-all hover:-translate-y-0.5 hover:bg-gold-2 hover:shadow-[0_12px_28px_rgba(242,202,80,0.25)] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-xl bg-accent px-[22px] py-[13px] text-sm font-bold whitespace-nowrap text-on-accent transition-all hover:-translate-y-0.5 hover:bg-accent-2 hover:shadow-glow sm:inline-flex"
           >
             Contact
           </a>
@@ -167,7 +167,7 @@ export function Navbar() {
               href={`#${item.id}`}
               onClick={event => onNavigate(event, item.id)}
               aria-current={activeSection === item.id ? 'location' : undefined}
-              className="border-b border-line-soft px-1 py-3 text-[15px] font-medium text-dim transition-colors last:border-b-0 hover:text-gold"
+              className="border-b border-line-soft px-1 py-3 text-[15px] font-medium text-dim transition-colors last:border-b-0 hover:text-accent"
             >
               {item.label}
             </a>

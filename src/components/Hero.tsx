@@ -1,6 +1,6 @@
-import { ArrowRight, Download } from 'lucide-react'
+import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { Reveal } from './Reveal'
-import { ShaderBackground } from './ui/animated-shader-hero'
+import { TopoBackground, type TopoColors } from './ui/topo-background'
 import { useTheme } from '../context/ThemeContext'
 import { asset } from '../lib/asset'
 import { profileStats } from '../data/profile'
@@ -8,75 +8,80 @@ import { profileStats } from '../data/profile'
 const stats = [
   { n: profileStats.cgpa, label: 'CGPA / 4.0' },
   { n: String(profileStats.projectCount), label: 'Projects' },
-  { n: String(profileStats.credentialCount), label: 'Listed credentials' },
+  { n: String(profileStats.credentialCount), label: 'Credentials' },
 ]
+
+// Contour colours per theme: forest-green lines with tan index contours on beige,
+// sage lines with sand index contours on deep forest.
+const TOPO: Record<'light' | 'dark', TopoColors> = {
+  light: { minor: [0.184, 0.365, 0.247], major: [0.663, 0.502, 0.29], minorAlpha: 0.28, majorAlpha: 0.5 },
+  dark: { minor: [0.639, 0.788, 0.561], major: [0.847, 0.757, 0.604], minorAlpha: 0.2, majorAlpha: 0.42 },
+}
 
 export function Hero() {
   const { theme } = useTheme()
 
   return (
     <section id="home" className="relative overflow-hidden py-16 lg:pt-24 lg:pb-[110px]">
-      {/* Animated WebGL starfield in dark mode; ambient gold blobs in light mode.
-          mix-blend-screen makes the shader's black background transparent over the navy bg. */}
-      {theme === 'dark' ? (
-        <>
-        <ShaderBackground className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60 mix-blend-screen" />
-        <div className="pointer-events-none absolute inset-0 z-0 bg-linear-to-r from-bg/85 via-bg/50 to-bg/20" />
-        </>
-      ) : (
-        <>
-          <div className="animate-blob-a pointer-events-none absolute -top-20 -right-15 z-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,var(--gold)_0%,transparent_70%)] opacity-[0.14] blur-[30px]" />
-          <div className="animate-blob-b pointer-events-none absolute -bottom-30 -left-25 z-0 h-95 w-95 rounded-full bg-[radial-gradient(circle,var(--gold)_0%,transparent_70%)] opacity-[0.12] blur-[30px]" />
-        </>
-      )}
+      <TopoBackground colors={TOPO[theme]} className="pointer-events-none absolute inset-0 z-0 h-full w-full" />
 
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 md:px-8 lg:grid-cols-[1.25fr_0.9fr] lg:gap-16 lg:px-12">
-        <Reveal className="relative z-1 flex flex-col items-center text-center lg:items-start lg:text-left">
-          <h1 className="mb-6 text-4xl font-extrabold leading-[1.05] text-balance md:text-5xl lg:text-[clamp(40px,6vw,60px)]">
-            Building <span className="text-gold">intelligent software</span> from data, models &amp;{' '}
-            <span className="text-gold">real-world problems</span>.
+      <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 md:px-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16 lg:px-12">
+        <Reveal className="relative z-1 flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
+          <span className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-card/70 px-4 py-1.5 text-xs font-semibold tracking-wide text-dim backdrop-blur-sm">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-accent" />
+            Final-year AI student · Multimedia University
+          </span>
+          <h1 className="mb-6 text-[2.5rem] font-bold leading-[1.05] text-balance md:text-[54px] lg:text-[clamp(46px,4.4vw,62px)]">
+            Building <em className="font-semibold text-accent italic">intelligent software</em> from data,
+            models &amp; <em className="font-semibold text-sand italic">real&#8209;world problems</em>.
           </h1>
           <p className="mb-9 max-w-[520px] text-lg leading-[1.7] text-dim">
-            I'm a final-year Computer Science (AI) student at Multimedia University, building
-            software with Python, React, FastAPI, SQL, and applied AI. I'm seeking graduate
-            software engineering and AI application development opportunities.
+            I'm a final-year AI student at Multimedia University building NLP and LLM-powered
+            systems — from a production multilingual sentiment platform for Luhur Asia to a live
+            agentic RAG service. I'm seeking an AI or ML engineering internship.
           </p>
           <div className="mb-11 flex flex-wrap justify-center gap-3.5 lg:justify-start">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold px-[22px] py-[13px] text-sm font-bold text-on-gold transition-all hover:-translate-y-0.5 hover:bg-gold-2 hover:shadow-[0_12px_28px_rgba(242,202,80,0.25)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-[13px] text-sm font-bold text-on-accent transition-all hover:-translate-y-0.5 hover:bg-accent-2 hover:shadow-glow"
             >
-              View Projects <ArrowRight size={18} />
+              View Projects <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href={asset('Abdalla_CV.pdf')}
               download
-              className="inline-flex items-center gap-2 rounded-xl border border-line px-[22px] py-[13px] text-sm font-bold text-text transition-all hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card/60 px-6 py-[13px] text-sm font-bold text-text backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
               <Download size={18} /> Download CV
             </a>
           </div>
-          <div className="flex w-full flex-wrap justify-center gap-4 lg:justify-start">
+          <dl className="flex w-full min-w-0 max-w-[520px] justify-center divide-x divide-line-soft rounded-2xl border border-line-soft bg-card/70 py-4 backdrop-blur-sm lg:justify-start">
             {stats.map(s => (
-              <div
-                key={s.label}
-                className="min-w-[130px] flex-1 rounded-2xl border border-line-soft bg-card px-5.5 py-4.5 transition-all hover:-translate-y-1 hover:border-gold hover:shadow-theme"
-              >
-                <div className="mb-1.5 font-display text-3xl font-extrabold leading-none text-gold">{s.n}</div>
-                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-dim">{s.label}</div>
+              <div key={s.label} className="flex min-w-0 flex-1 flex-col items-center px-2 sm:px-4">
+                <dt className="order-2 text-[10px] font-semibold uppercase tracking-[0.06em] text-dim sm:text-[11px] sm:tracking-[0.1em]">{s.label}</dt>
+                <dd className="order-1 mb-1 font-display text-3xl font-bold leading-none text-accent">{s.n}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative z-1 flex items-center justify-center">
-          <div className="h-60 w-60 rounded-full border-4 border-gold bg-bg p-2.5 shadow-theme md:h-[340px] md:w-[340px]">
-            <img
-              src={asset('profile.webp')}
-              alt="Abdalla Nadir"
-              className="h-full w-full rounded-full bg-surface-2 object-cover"
-            />
-          </div>
+        <Reveal delay={0.1} className="relative z-1 flex min-w-0 items-center justify-center">
+          <figure className="relative">
+            {/* offset outline frame */}
+            <div className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-t-full rounded-b-[28px] border-2 border-sand/60" />
+            <div className="relative h-[300px] w-[240px] overflow-hidden rounded-t-full rounded-b-[28px] border-4 border-card bg-surface-2 shadow-theme md:h-[420px] md:w-[330px]">
+              <img
+                src={asset('profile.webp')}
+                alt="Abdalla Nadir"
+                fetchPriority="high"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="absolute -bottom-4 -left-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-2 font-mono text-[11px] text-dim shadow-theme md:-left-10">
+              <MapPin size={13} className="text-accent" />
+              2.19°N 102.25°E · Melaka
+            </figcaption>
+          </figure>
         </Reveal>
       </div>
     </section>

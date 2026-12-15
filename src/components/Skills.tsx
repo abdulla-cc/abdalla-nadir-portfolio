@@ -1,6 +1,7 @@
 import { Reveal } from './Reveal'
 import { Eyebrow } from './Eyebrow'
 import { learningNow, skillCards, skillTags } from '../data/skills'
+import { trackSpotlight } from '../lib/spotlight'
 
 export function Skills() {
   return (
@@ -19,7 +20,7 @@ export function Skills() {
             {skillTags.map(tag => (
               <span
                 key={tag}
-                className="rounded-full border border-line px-4 py-2 text-[13px] font-semibold text-text transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-on-gold"
+                className="rounded-full border border-line px-4 py-2 text-[13px] font-semibold text-text transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-on-accent"
               >
                 {tag}
               </span>
@@ -30,8 +31,8 @@ export function Skills() {
             aria-label="Currently learning"
             className="mt-7 flex flex-wrap items-center gap-4 rounded-[14px] border border-line-soft bg-card px-4.5 py-4 transition-colors hover:border-line"
           >
-            <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-[0.10em] text-gold">
-              <span className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-gold" />
+            <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-[0.10em] text-accent">
+              <span className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-accent" />
               Currently learning
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -51,9 +52,10 @@ export function Skills() {
           {skillCards.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="rounded-[18px] border border-line-soft bg-card p-7 transition-all hover:-translate-y-[5px] hover:border-gold hover:shadow-theme"
+              onPointerMove={trackSpotlight}
+                className="spotlight rounded-[18px] border border-line-soft bg-card p-7 transition-all hover:-translate-y-[5px] hover:border-accent hover:shadow-theme"
             >
-              <div className="mb-4.5 flex h-13 w-13 items-center justify-center rounded-[14px] bg-surface-2 text-gold">
+              <div className="mb-4.5 flex h-13 w-13 items-center justify-center rounded-[14px] bg-surface-2 text-accent">
                 <Icon size={26} />
               </div>
               <h3 className="mb-2 font-display text-lg font-bold">{title}</h3>

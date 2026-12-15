@@ -8,8 +8,9 @@ Personal portfolio of Abdalla Nadir, a Computer Science (AI) student passionate 
 
 - [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/) — build tool & dev server
-- [Tailwind CSS v4](https://tailwindcss.com/) — styling (custom black & gold theme, dark/light mode)
+- [Tailwind CSS v4](https://tailwindcss.com/) — styling (green & beige theme, dark/light mode)
 - [Framer Motion](https://motion.dev/) — scroll reveals & modal animations
+- WebGL2 — animated topographic-map hero background (`src/components/ui/topo-background.tsx`)
 - [lucide-react](https://lucide.dev/) — icons
 
 ## Development

@@ -1,9 +1,10 @@
 import { Reveal } from './Reveal'
 import { Eyebrow } from './Eyebrow'
 import { certifications, type Certification } from '../data/certifications'
+import { trackSpotlight } from '../lib/spotlight'
 
 const badgeStyles: Record<Certification['badge'], string> = {
-  Completed: 'bg-surface-2 text-gold',
+  Completed: 'bg-surface-2 text-accent',
   'In Progress': 'bg-surface-2 text-dim',
 }
 
@@ -19,11 +20,12 @@ export function Certifications() {
           {certifications.map((cert, i) => (
             <Reveal key={cert.title} delay={(i % 3) * 0.1} className="flex">
               <div
-                className={`flex w-full items-center gap-4.5 rounded-[18px] border bg-card px-7 py-6 transition-all hover:-translate-y-1 hover:border-gold hover:shadow-theme ${
-                  cert.featured ? 'border-gold' : 'border-line-soft'
+                onPointerMove={trackSpotlight}
+                className={`spotlight flex w-full items-center gap-4.5 rounded-[18px] border bg-card px-7 py-6 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-theme ${
+                  cert.featured ? 'border-accent' : 'border-line-soft'
                 }`}
               >
-                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full bg-surface-2 text-gold">
+                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full bg-surface-2 text-accent">
                   <cert.icon size={28} />
                 </div>
                 <div className="min-w-0 flex-1">

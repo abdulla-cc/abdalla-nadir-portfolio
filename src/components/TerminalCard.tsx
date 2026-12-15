@@ -15,7 +15,7 @@ const LINES: TermLine[] = [
     out: [
       `🎓 B.CS (AI) @ MMU · GPA ${profileStats.cgpa} · Dean’s List`,
       '📍 Melaka, Malaysia',
-      '🟡 open to graduate software & AI roles',
+      '🟡 open to AI / ML engineering internships',
     ],
   },
   { cmd: 'ls skills/', out: ['python/  react/  fastapi/  sql/', 'machine-learning/  power-bi/  docker/'] },
@@ -53,14 +53,14 @@ export function TerminalCard() {
   return (
     <div
       ref={ref}
-      className="flex min-h-[400px] w-full flex-col overflow-hidden rounded-[20px] border border-line bg-[#100a05] shadow-theme"
+      className="flex min-h-[400px] w-full flex-col overflow-hidden rounded-[20px] border border-line bg-[#13211a] shadow-theme"
     >
       {/* window chrome */}
-      <div className="flex items-center gap-2 border-b border-line-soft bg-[#181008] px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-[#f2ca50]" />
-        <span className="h-3 w-3 rounded-full bg-[#d4af37] opacity-70" />
-        <span className="h-3 w-3 rounded-full bg-[#b3a183] opacity-50" />
-        <span className="ml-2 font-mono text-xs text-[#b3a183]">abdalla@portfolio: ~</span>
+      <div className="flex items-center gap-2 border-b border-line-soft bg-[#1a2b21] px-4 py-3">
+        <span className="h-3 w-3 rounded-full bg-[#a3c98f]" />
+        <span className="h-3 w-3 rounded-full bg-[#d8c19a] opacity-70" />
+        <span className="h-3 w-3 rounded-full bg-[#a7b19c] opacity-50" />
+        <span className="ml-2 font-mono text-xs text-[#a7b19c]">abdalla@portfolio: ~</span>
       </div>
 
       {/* Expose complete content once, instead of partial typewriter updates. */}
@@ -72,26 +72,26 @@ export function TerminalCard() {
       <div aria-hidden="true" className="flex-1 break-words p-5 pb-10 font-mono text-[12.5px] leading-[1.75] sm:text-[13px]">
         {LINES.map((line, index) => (
           <div key={line.cmd} className="mb-2.5">
-            <div className="relative text-[#f2e8d9]">
+            <div className="relative text-[#ece3cf]">
               <div style={{ visibility: index < visibleLines ? 'visible' : 'hidden' }}>
-              <span className="text-[#f2ca50]">{PROMPT}</span> {line.cmd}
+              <span className="text-[#a3c98f]">{PROMPT}</span> {line.cmd}
               </div>
               {index === visibleLines && (
                 <div className="absolute inset-0">
-                  <span className="text-[#f2ca50]">{PROMPT}</span> {line.cmd.slice(0, typed)}
-                  <span className="animate-blink -mb-0.5 inline-block h-[15px] w-[8px] bg-[#f2ca50] align-middle" />
+                  <span className="text-[#a3c98f]">{PROMPT}</span> {line.cmd.slice(0, typed)}
+                  <span className="animate-blink -mb-0.5 inline-block h-[15px] w-[8px] bg-[#a3c98f] align-middle" />
                 </div>
               )}
             </div>
             {line.out.map(o => (
-              <div key={o} className="text-[#b3a183]" style={{ visibility: index < visibleLines ? 'visible' : 'hidden' }}>{o}</div>
+              <div key={o} className="text-[#a7b19c]" style={{ visibility: index < visibleLines ? 'visible' : 'hidden' }}>{o}</div>
             ))}
           </div>
         ))}
 
-          <div className="text-[#f2e8d9]" style={{ visibility: finished ? 'visible' : 'hidden' }}>
-            <span className="text-[#f2ca50]">{PROMPT}</span>{' '}
-            <span className="animate-blink -mb-0.5 inline-block h-[15px] w-[8px] bg-[#f2ca50] align-middle" />
+          <div className="text-[#ece3cf]" style={{ visibility: finished ? 'visible' : 'hidden' }}>
+            <span className="text-[#a3c98f]">{PROMPT}</span>{' '}
+            <span className="animate-blink -mb-0.5 inline-block h-[15px] w-[8px] bg-[#a3c98f] align-middle" />
           </div>
       </div>
     </div>

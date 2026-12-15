@@ -60,8 +60,11 @@ test('animated shader pauses offscreen, resumes and recovers from context loss',
   expect(canLoseContext).toBe(true)
   const beforeRestore = await frames(page)
   await expect.poll(() => frames(page)).toBeGreaterThan(beforeRestore + 2)
+  // The topographic map renders in both themes; switching keeps the same canvas and keeps drawing.
   await page.getByRole('button', { name: 'Switch to light theme' }).click()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('canvas')).toHaveCount(1)
+  const afterSwitch = await frames(page)
+  await expect.poll(() => frames(page)).toBeGreaterThan(afterSwitch + 2)
   await page.getByRole('button', { name: 'Switch to dark theme' }).click()
   await expect(page.locator('canvas')).toHaveCount(1)
   expect(errors).toEqual([])

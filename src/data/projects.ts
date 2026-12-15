@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Activity, Bot, BriefcaseBusiness, FlaskConical, GraduationCap, Package, PiggyBank, Scale, Smile, Store, Workflow,
+  Activity, Bot, BriefcaseBusiness, MessagesSquare, FlaskConical, GraduationCap, Package, PiggyBank, Scale, Smile, Store, Workflow,
 } from 'lucide-react'
 
 export interface ProjectLink {
@@ -26,10 +26,24 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'mysuara',
+    tag: 'Internship · Luhur Asia · 2026',
+    title: 'MySuara — Public Sentiment Analysis Platform',
+    description: 'A production sentiment platform for Malaysian civic and political discourse, built on a team internship and handed over to Luhur Asia. I owned the database, backend, web frontend, scrapers, and ML model: a 20-table PostgreSQL schema with Alembic migrations, and a FastAPI layer serving a multilingual XLM-RoBERTa pipeline (539/539 test items passing) through 7 REST endpoints — verified by 26 pytest tests, a 53-assertion Postman collection, and 13 reference SQL checks.',
+    placeholderIcon: MessagesSquare,
+    featured: true,
+    status: 'Delivered · Handed over to Luhur Asia',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Web Scraping', 'XLM-RoBERTa', 'Pytest', 'Postman'],
+    links: [
+      { label: 'Luhur Asia', href: 'https://luhurasia.com', icon: 'launch' },
+    ],
+    caseStudyId: 'mysuara',
+  },
+  {
     id: 'research-agent',
     tag: 'Featured · Jul 2026',
     title: 'Research Agent — Agentic RAG System over arXiv Papers',
-    description: 'A FastAPI research assistant with single-shot retrieval and an agentic decompose-retrieve-verify pipeline over arXiv papers. Includes cited answers, PDF chunk filtering, input validation, retry/backoff, rate limiting, Docker packaging, and 16 documented unit tests. Retrieval observations are exploratory; a formal answer-quality benchmark is still needed.',
+    description: 'A retrieval-augmented generation service over 60 arXiv papers (909 semantically-chunked passages in Chroma), serving cited answers from a Dockerized FastAPI app on Render. A conservative junk-filter removed ~14% of low-value chunks and improved top-retrieval cosine distance from 0.71 to 0.44 on a benchmark query; an agentic pipeline adds query decomposition and an LLM critic that checks answers against sources. Backed by 16 unit tests, input validation, retry with backoff, and per-IP rate limiting.',
     placeholderIcon: Bot,
     featured: true,
     status: 'Demo on Render · Free tier',
@@ -39,6 +53,22 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/abdulla-cc/research-agent-rag', icon: 'github' },
     ],
     caseStudyId: 'research-agent',
+  },
+  {
+    id: 'yt-sentiment',
+    tag: 'NLP · Live Pipeline · Jul 2026',
+    title: 'YouTube AI Sentiment Tracker — Live NLP Pipeline & Dashboard',
+    description: 'An end-to-end NLP pipeline that collects 650+ YouTube comments about ChatGPT, Gemini, and Copilot via the YouTube Data API v3, deduplicates them in SQLite, and scores them with a RoBERTa model robust to informal internet language. The whole pipeline re-runs weekly on GitHub Actions and feeds a public Streamlit/Plotly dashboard; in the collected sample, sentiment skews negative at roughly 3:1 across all three tools.',
+    image: 'yt-sentiment-dashboard.webp',
+    placeholderIcon: Smile,
+    featured: true,
+    status: 'Live · Weekly CI refresh',
+    tech: ['Python', 'YouTube Data API v3', 'SQLite', 'HuggingFace Transformers', 'Streamlit', 'Plotly', 'GitHub Actions'],
+    links: [
+      { label: 'Dashboard (may sleep)', href: 'https://yt-sentiment-tracker-ea5avtzglszurpccwcnib2.streamlit.app/', icon: 'launch', primary: true },
+      { label: 'GitHub', href: 'https://github.com/abdulla-cc/yt-sentiment-tracker', icon: 'github' },
+    ],
+    caseStudyId: 'yt-sentiment',
   },
   {
     id: 'job-tracker',
@@ -95,19 +125,6 @@ export const projects: Project[] = [
     tech: ['LSTM', 'Random Forest', 'XGBoost', 'TensorFlow / Keras', 'Scikit-learn', 'Streamlit'],
     links: [],
     caseStudyId: 'scoms',
-  },
-  {
-    id: 'yt-sentiment',
-    tag: 'NLP · Streamlit',
-    title: 'YouTube AI Sentiment Tracker',
-    description: 'A Streamlit dashboard exploring sentiment in sampled YouTube comments about ChatGPT, Gemini, and Copilot using a RoBERTa transformer. Includes monthly summaries, sample-size filters, and a scheduled collection pipeline. The sample describes selected comments, not the general public.',
-    image: 'yt-sentiment-dashboard.webp',
-    placeholderIcon: Smile,
-    links: [
-      { label: 'Dashboard (may sleep)', href: 'https://yt-sentiment-tracker-ea5avtzglszurpccwcnib2.streamlit.app/', icon: 'launch', primary: true },
-      { label: 'GitHub', href: 'https://github.com/abdulla-cc/yt-sentiment-tracker', icon: 'github' },
-    ],
-    caseStudyId: 'yt-sentiment',
   },
   {
     id: 'retail-sales',

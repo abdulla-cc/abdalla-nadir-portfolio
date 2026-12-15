@@ -51,7 +51,7 @@ export function Contact() {
             {contactItems.map(({ icon: Icon, label, value, href }) => {
               const inner = (
                 <>
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-gold">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-accent">
                     <Icon size={22} />
                   </div>
                   <div className="flex min-w-0 flex-col gap-0.5">
@@ -61,7 +61,7 @@ export function Contact() {
                 </>
               )
               const cls =
-                'flex items-center gap-4 rounded-[14px] border border-line-soft bg-card px-5 py-4 transition-all hover:translate-x-1 hover:border-gold'
+                'flex items-center gap-4 rounded-[14px] border border-line-soft bg-card px-5 py-4 transition-all hover:translate-x-1 hover:border-accent'
               return href ? (
                 <a
                   key={label}
@@ -91,8 +91,8 @@ export function Contact() {
           <div className="relative border-l-2 border-line pl-7">
             {eduItems.map(item => (
               <div key={item.title} className="relative pb-7 last:pb-0">
-                <span className="absolute top-1.5 -left-[37px] h-3.5 w-3.5 rounded-full bg-gold shadow-[0_0_0_3px_var(--bg)]" />
-                <div className="mb-1.5 font-mono text-xs font-semibold tracking-[0.05em] text-gold">{item.date}</div>
+                <span className="absolute top-1.5 -left-[37px] h-3.5 w-3.5 rounded-full bg-accent shadow-[0_0_0_3px_var(--bg)]" />
+                <div className="mb-1.5 font-mono text-xs font-semibold tracking-[0.05em] text-accent">{item.date}</div>
                 <h3 className="mb-1 font-display text-lg font-bold">{item.title}</h3>
                 <div className="mb-1.5 text-sm font-medium text-text">{item.org}</div>
                 <div className="text-[13.5px] text-dim">{item.note}</div>
