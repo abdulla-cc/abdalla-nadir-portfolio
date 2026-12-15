@@ -11,7 +11,7 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
     <section id="personal-projects" className="bg-surface py-16 transition-colors lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8 lg:px-12">
         <Reveal className="mb-14">
-          <span className="mb-3.5 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-gold">
+          <span className="mb-3.5 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-accent">
             <Sparkles size={14} />
             Side Quests
           </span>
@@ -23,8 +23,8 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="group flex flex-col overflow-hidden rounded-[18px] border border-line-soft bg-card transition-all hover:-translate-y-1 hover:border-gold hover:shadow-theme md:flex-row">
-            <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line-soft bg-surface-2 bg-[radial-gradient(circle_at_50%_45%,rgba(242,202,80,0.18)_0%,transparent_60%)] md:aspect-auto md:w-[320px] md:shrink-0 md:border-r md:border-b-0">
+          <div className="group flex flex-col overflow-hidden rounded-[18px] border border-line-soft bg-card transition-all hover:-translate-y-1 hover:border-accent hover:shadow-theme md:flex-row">
+            <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line-soft bg-surface-2 bg-[radial-gradient(circle_at_50%_45%,var(--accent-soft)_0%,transparent_60%)] md:aspect-auto md:w-[320px] md:shrink-0 md:border-r md:border-b-0">
               {project.image ? (
                 <img
                   src={asset(project.image)}
@@ -36,7 +36,7 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
               ) : (
                 <Placeholder
                   size={72}
-                  className="text-gold drop-shadow-[0_8px_24px_rgba(242,202,80,0.28)] transition-transform duration-400 group-hover:-translate-y-0.5 group-hover:scale-[1.08]"
+                  className="text-accent drop-shadow-[0_8px_24px_var(--glow)] transition-transform duration-400 group-hover:-translate-y-0.5 group-hover:scale-[1.08]"
                   strokeWidth={1.25}
                 />
               )}
@@ -44,8 +44,8 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
 
             <div className="flex flex-1 flex-col gap-4 p-6 md:px-9 md:py-8">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold">{project.tag}</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-gold">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">{project.tag}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
                   <Sparkles size={12} /> For Fun
                 </span>
               </div>
@@ -54,7 +54,7 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
               <p className="text-[15px] leading-[1.6] text-dim">{project.description}</p>
 
               <div className="flex items-start gap-3 rounded-[14px] border border-line-soft bg-surface-2 p-4">
-                <Zap size={18} className="mt-0.5 shrink-0 text-gold" />
+                <Zap size={18} className="mt-0.5 shrink-0 text-accent" />
                 <p className="text-sm leading-[1.6] text-text">{domainExpansionHighlight}</p>
               </div>
 
@@ -63,7 +63,7 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
                   {project.tech.map(t => (
                     <span
                       key={t}
-                      className="rounded-full border border-line-soft bg-surface-2 px-2.5 py-1 text-[11.5px] font-semibold text-gold"
+                      className="rounded-full border border-line-soft bg-surface-2 px-2.5 py-1 text-[11.5px] font-semibold text-accent"
                     >
                       {t}
                     </span>
@@ -79,14 +79,14 @@ export function PersonalProjects({ onOpenCaseStudy }: { onOpenCaseStudy: (id: st
                     href={link.href}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-dim transition-colors hover:text-gold"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-dim transition-colors hover:text-accent"
                   >
                     <Github size={16} /> {link.label}
                   </a>
                 ))}
                 <button
                   onClick={() => onOpenCaseStudy(project.caseStudyId)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-dim transition-colors hover:text-gold"
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-dim transition-colors hover:text-accent"
                 >
                   <FileText size={16} /> Case Study
                 </button>

@@ -107,7 +107,7 @@ test('theme choice persists and synchronizes browser colors', async ({ page }) =
   await page.goto('./')
   await page.getByRole('button', { name: 'Switch to light theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f8f9fa')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f2ebdc')
   await page.reload()
   await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible()
 })
@@ -124,7 +124,9 @@ test('unavailable local storage does not break the page or theme switch', async 
 
 test('case studies trap focus, isolate the background and restore the opener', async ({ page }) => {
   await page.goto('./#projects')
-  const opener = page.getByRole('button', { name: 'Case Study', exact: true }).first()
+  const opener = page.getByRole('article')
+    .filter({ has: page.getByRole('heading', { name: 'Research Agent — Agentic RAG System over arXiv Papers' }) })
+    .getByRole('button', { name: 'Case Study', exact: true })
   await opener.click()
   const dialog = page.getByRole('dialog', { name: 'Research Agent — Agentic RAG System over arXiv Papers', exact: true })
   await expect(dialog.getByRole('heading', { level: 2 })).toBeFocused()
@@ -205,7 +207,7 @@ test('internal anchors and shipped downloads resolve under the Pages base path',
   await page.goto('./')
   const anchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href')!.slice(1)))
   for (const id of new Set(anchors)) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
-  for (const file of ['Abdalla_CV.pdf', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og-image-v2.png', 'db-project/JobApplicationSystem.sql', 'db-project/JobApplicationSystem_Report.pdf']) {
+  for (const file of ['Abdalla_CV.pdf', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og-image-v3.png', 'db-project/JobApplicationSystem.sql', 'db-project/JobApplicationSystem_Report.pdf']) {
     const response = await request.get(file)
     expect(response.ok(), file).toBe(true)
     expect(response.headers()['content-type'], file).not.toContain('text/html')

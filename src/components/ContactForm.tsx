@@ -8,7 +8,7 @@ const ENDPOINT = 'https://formsubmit.co/ajax/abdullah130306@gmail.com'
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const inputClass =
-  'w-full rounded-xl border border-line-soft bg-card px-4 py-3 text-[15px] text-text placeholder:text-dim/60 transition-colors outline-none focus:border-gold'
+  'w-full rounded-xl border border-line-soft bg-card px-4 py-3 text-[15px] text-text placeholder:text-dim/60 transition-colors outline-none focus:border-accent'
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
@@ -96,7 +96,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gold px-[22px] py-[13px] text-sm font-bold text-on-gold transition-all hover:-translate-y-0.5 hover:bg-gold-2 hover:shadow-[0_12px_28px_rgba(242,202,80,0.25)] disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent px-[22px] py-[13px] text-sm font-bold text-on-accent transition-all hover:-translate-y-0.5 hover:bg-accent-2 hover:shadow-glow disabled:cursor-wait disabled:opacity-70"
         >
           {status === 'sending' ? (
             <>
@@ -110,15 +110,15 @@ export function ContactForm() {
         </button>
         {status === 'error' && (
           <p role="alert" className="text-sm text-text">
-            <TriangleAlert size={16} className="mr-1.5 inline text-gold" aria-hidden="true" />
+            <TriangleAlert size={16} className="mr-1.5 inline text-accent" aria-hidden="true" />
             Submission could not be confirmed. Your message is still here. Try again or{' '}
-            <a href="mailto:abdullah130306@gmail.com" className="text-gold underline">email me directly</a>.
+            <a href="mailto:abdullah130306@gmail.com" className="text-accent underline">email me directly</a>.
           </p>
         )}
       </div>
       {status === 'sent' && (
         <p role="status" className="flex items-center gap-2 rounded-xl border border-line bg-card p-4 text-sm text-text">
-          <CheckCircle2 size={20} className="shrink-0 text-gold" aria-hidden="true" />
+          <CheckCircle2 size={20} className="shrink-0 text-accent" aria-hidden="true" />
           Message accepted by the email service — thanks for reaching out!
         </p>
       )}

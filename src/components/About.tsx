@@ -4,6 +4,7 @@ import { Eyebrow } from './Eyebrow'
 import { TerminalCard } from './TerminalCard'
 import { achievements } from '../data/skills'
 import { profileStats } from '../data/profile'
+import { trackSpotlight } from '../lib/spotlight'
 
 const socials = [
   { href: 'mailto:abdullah130306@gmail.com', label: 'Email Abdalla', icon: Mail },
@@ -25,7 +26,7 @@ export function About() {
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'noopener' : undefined}
                 aria-label={label}
-                className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-surface-2 text-text transition-all hover:-translate-y-[3px] hover:bg-gold hover:text-on-gold"
+                className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-surface-2 text-text transition-all hover:-translate-y-[3px] hover:bg-accent hover:text-on-accent"
               >
                 <Icon size={18} />
               </a>
@@ -54,9 +55,10 @@ export function About() {
             {achievements.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="rounded-[14px] border border-line-soft bg-card p-5 transition-all hover:-translate-y-1 hover:border-gold hover:shadow-theme"
+                onPointerMove={trackSpotlight}
+                className="spotlight rounded-[14px] border border-line-soft bg-card p-5 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-theme"
               >
-                <Icon size={26} className="mb-3 text-gold" />
+                <Icon size={26} className="mb-3 text-accent" />
                 <h3 className="mb-1 font-display text-[17px] font-bold">{title}</h3>
                 <p className="text-[13.5px] leading-[1.55] text-dim">{description}</p>
               </div>
