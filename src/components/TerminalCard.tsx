@@ -15,7 +15,7 @@ const LINES: TermLine[] = [
     out: [
       `🎓 B.CS (AI) @ MMU · GPA ${profileStats.cgpa} · Dean’s List`,
       '📍 Melaka, Malaysia',
-      '🟡 open to graduate software & AI roles',
+      '🟡 open to AI / ML engineering internships',
     ],
   },
   { cmd: 'ls skills/', out: ['python/  react/  fastapi/  sql/', 'machine-learning/  power-bi/  docker/'] },

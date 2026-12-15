@@ -41,15 +41,14 @@ export function About() {
           </h2>
           <p className="mb-4 text-base text-dim">
             I'm a final-year Computer Science (AI) student at Multimedia University, Melaka,
-            passionate about machine learning, software engineering, data analysis, and AI
-            engineering. I enjoy taking ideas from raw data and model experiments through APIs,
-            usable interfaces, testing, and deployment.
+            building NLP and LLM-powered systems. During my internship I built MySuara, a
+            production multilingual sentiment platform for Luhur Asia, owning the frontend,
+            backend, database, scrapers, and ML model.
           </p>
           <p className="mb-4 text-base text-dim">
-            With a {profileStats.cgpa} CGPA, Dean's List recognition, and coursework and credentials
-            across AI, networking, and analytics, I'm building toward a software engineering career.
-            I'm interested in graduate roles where I can develop reliable applications and apply
-            AI and machine learning to practical problems.
+            I hold a {profileStats.cgpa} CGPA with Dean's List recognition, and I've also shipped a
+            live agentic RAG service and a self-updating NLP pipeline with weekly CI/CD automation.
+            I'm seeking an AI or ML engineering internship.
           </p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {achievements.map(({ icon: Icon, title, description }) => (

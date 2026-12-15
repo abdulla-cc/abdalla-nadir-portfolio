@@ -36,9 +36,9 @@ export function Hero() {
             models &amp; <em className="font-semibold text-sand italic">real&#8209;world problems</em>.
           </h1>
           <p className="mb-9 max-w-[520px] text-lg leading-[1.7] text-dim">
-            I'm a final-year Computer Science (AI) student at Multimedia University, building
-            software with Python, React, FastAPI, SQL, and applied AI. I'm seeking graduate
-            software engineering and AI application development opportunities.
+            I'm a final-year AI student at Multimedia University building NLP and LLM-powered
+            systems — from a production multilingual sentiment platform for Luhur Asia to a live
+            agentic RAG service. I'm seeking an AI or ML engineering internship.
           </p>
           <div className="mb-11 flex flex-wrap justify-center gap-3.5 lg:justify-start">
             <a
