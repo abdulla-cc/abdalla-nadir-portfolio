@@ -38,7 +38,7 @@ export function Hero() {
           <p className="mb-9 max-w-[520px] text-lg leading-[1.7] text-dim">
             I'm a final-year AI student at Multimedia University building NLP and LLM-powered
             systems — from a production multilingual sentiment platform for Luhur Asia to a live
-            agentic RAG service. I'm seeking an AI or ML engineering internship.
+            agentic RAG service. Graduating March 2027 and looking for graduate AI/ML engineering or backend engineering roles.
           </p>
           <div className="mb-11 flex flex-wrap justify-center gap-3.5 lg:justify-start">
             <a

@@ -48,7 +48,7 @@ export function About() {
           <p className="mb-4 text-base text-dim">
             I hold a {profileStats.cgpa} CGPA with Dean's List recognition, and I've also shipped a
             live agentic RAG service and a self-updating NLP pipeline with weekly CI/CD automation.
-            I'm seeking an AI or ML engineering internship.
+            Graduating March 2027 and looking for graduate AI/ML engineering or backend engineering roles.
           </p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {achievements.map(({ icon: Icon, title, description }) => (
