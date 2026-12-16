@@ -30,8 +30,9 @@ export function CtaBanner() {
             Let's build something intelligent and useful together.
           </h2>
           <p className="relative mx-auto mb-8 max-w-[560px] text-[17px] text-[#cfd9c4]">
-            I'm seeking an AI or ML engineering internship, with hands-on experience
-            building NLP, LLM, and data systems that run in production.
+            Graduating March 2027 and looking for graduate AI/ML engineering or backend
+            engineering roles, with hands-on experience building NLP, LLM, and data systems
+            that run in production.
           </p>
           <a
             href="#contact"
