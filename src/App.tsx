@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Skills } from './components/Skills'
+import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { PersonalProjects } from './components/PersonalProjects'
 import { CtaBanner } from './components/CtaBanner'
@@ -36,6 +37,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <Experience />
         <Projects onOpenCaseStudy={setCaseStudyId} />
         <Certifications />
         <CtaBanner />

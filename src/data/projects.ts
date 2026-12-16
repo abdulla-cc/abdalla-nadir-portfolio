@@ -27,9 +27,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'mysuara',
-    tag: 'Internship · Luhur Asia · 2026',
+    tag: 'Internship Project · CICC, MMU · 2026',
     title: 'MySuara — Public Sentiment Analysis Platform',
-    description: 'A production sentiment platform for Malaysian civic and political discourse, built on a team internship and handed over to Luhur Asia. I owned the database, backend, web frontend, scrapers, and ML model: a 20-table PostgreSQL schema with Alembic migrations, and a FastAPI layer serving a multilingual XLM-RoBERTa pipeline through 7 REST endpoints, which processed all 539 real collected items with no pipeline failures — verified by 26 pytest tests, a 53-assertion Postman collection, and 13 reference SQL checks.',
+    description: 'A production sentiment platform for Malaysian civic and political discourse, built as my team\'s project during my Software Engineer internship at CICC, Multimedia University, and handed over to Luhur Asia. I owned the database, backend, web frontend, scrapers, and ML model: a 20-table PostgreSQL schema with Alembic migrations, and a FastAPI layer serving a multilingual XLM-RoBERTa pipeline through 7 REST endpoints, which processed all 539 real collected items with no pipeline failures — verified by 26 pytest tests, a 53-assertion Postman collection, and 13 reference SQL checks.',
     placeholderIcon: MessagesSquare,
     featured: true,
     status: 'Delivered · Handed over to Luhur Asia',
