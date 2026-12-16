@@ -15,9 +15,9 @@ export interface CaseStudy {
 export const caseStudies: Record<string, CaseStudy> = {
   mysuara: {
     id: 'mysuara',
-    tag: 'Internship · Luhur Asia · 2026',
+    tag: 'Internship Project · CICC, MMU · 2026',
     title: 'MySuara — Public Sentiment Analysis Platform',
-    overview: 'A production sentiment platform for Malaysian civic and political discourse, built as a team internship project and handed over to Luhur Asia. It turns YouTube, news, social, and spreadsheet data into sentiment, topic, and trend dashboards with PDF and spreadsheet exports. I owned the database, backend, web frontend, data-collection scrapers, and the sentiment ML model — everything except deployment.',
+    overview: 'A production sentiment platform for Malaysian civic and political discourse, built as a team project during my Software Engineer internship at the Centre for Intelligent Cloud Computing (CICC), Multimedia University, and handed over to Luhur Asia. It turns YouTube, news, social, and spreadsheet data into sentiment, topic, and trend dashboards with PDF and spreadsheet exports. I owned the database, backend, web frontend, data-collection scrapers, and the sentiment ML model — everything except deployment.',
     problem: 'Malaysian public discourse is spread across platforms and written in a mix of Malay, English, and informal internet language. Teams tracking public opinion needed one place that collects it, scores sentiment reliably across languages, and turns it into dashboards and exportable reports.',
     dataset: 'Multi-source data: YouTube comments, news articles, social posts, and uploaded spreadsheets, collected by purpose-built scrapers and stored in a 20-table PostgreSQL schema.',
     tools: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Web Scraping', 'HuggingFace Transformers (XLM-RoBERTa)', 'Pytest', 'Postman'],
